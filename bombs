@@ -1,0 +1,67 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+
+int main() {
+    ios_base::sync_with_stdio(false);
+    cin.tie(NULL);
+    
+    int R, C, B, X, Y, Z;
+    pair<int, int>inicio;
+    pair<int, int>fim;
+    pair<int, int>AUX;
+    pair<int, int>AUX2;
+    int a[4]{1, -1, 0, 0};
+    int b[4]{0, 0, 1, -1};
+    
+    cin >> R >> C;
+    while(R || C){
+        
+        vector<vector<int>>mat(R, vector<int>(C, -1));
+        cin >> B;
+        
+        for(int i=0; i<B; i++){
+            
+            cin >> X >> Y;
+            while(Y){
+                
+                cin >> Z;
+                mat[X][Z]=-2;
+                Y--;
+                
+            }
+            
+        }
+        
+        cin >> inicio.first >> inicio.second >> fim.first >> fim.second;
+        
+        queue<pair<int, int>>passar;
+        passar.push(inicio);
+        mat[inicio.first][inicio.second]=0;
+        
+        while(mat[fim.first][fim.second]==-1 && !passar.empty()){
+            
+            AUX=passar.front(); passar.pop();
+            
+            for(int i=0; i<4; i++){
+                
+                AUX2={AUX.first+a[i], AUX.second+b[i]};
+                
+                if(AUX2.first>=0 && AUX2.first<R && AUX2.second>=0 && AUX2.second<C && mat[AUX2.first][AUX2.second]==-1){
+                    
+                    mat[AUX2.first][AUX2.second]=mat[AUX.first][AUX.second]+1;
+                    passar.push(AUX2);
+                    
+                }
+                
+            }
+            
+        }
+        
+        cout << mat[fim.first][fim.second] << "\n";
+        
+        cin >> R >> C;
+    }
+
+    return 0;
+}
