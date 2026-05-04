@@ -1,0 +1,49 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+int main(){
+    
+    pair<int, int>A;
+    pair<int, int>B;
+    pair<int, int>C;
+    pair<int, int>AUX;
+    pair<int, int>AUX2;
+    int a[8]={1, -1, -1, 1, 0, 0, 1, -1};
+    int b[8]={1, -1, 1, -1, -1, 1, 0, 0};
+    int x=1;
+    
+    while(cin >> A.first >> A.second >> B.first >> B.second >> C.first >> C.second){
+        
+        vector<vector<int>>mat(9,vector<int>(9,-1));
+        mat[C.first][C.second]=-2;
+        
+        queue<pair<int, int>>passar;
+        mat[A.first][A.second]=0;
+        passar.push(A);
+        
+        while(!passar.empty()){
+            
+            AUX=passar.front(); passar.pop();
+            
+            for(int i=0; i<8; i++){
+                
+                AUX2={AUX.first+a[i], AUX.second+b[i]};
+                
+                if(mat[B.first][B.second]==-1 && AUX2.first>0 && AUX2.first<9 && AUX2.second>0 && AUX2.second<9 && mat[AUX2.first][AUX2.second]==-1){
+                    
+                    mat[AUX2.first][AUX2.second]=mat[AUX.first][AUX.second]+1;
+                    passar.push(AUX2);
+                    
+                }
+                
+            }
+            
+        }
+        
+        cout << "Case " << x << ": " << mat[B.first][B.second] << endl;
+        x++;
+    }
+    
+
+    return 0;
+}
